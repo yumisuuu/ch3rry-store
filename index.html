@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch3rry's store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090406;--panel:#14070b;--panel2:#1d0a10;--line:#3a1019;--cherry:#c8102e;--cherry2:#ff2d55;--text:#f5e9ec;--muted:#b89aa2;--r:18px}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(900px 500px at 70% -10%,#2a0711 0%,var(--bg) 60%) fixed;color:var(--text);font:400 16px/1.6 "Bricolage Grotesque",system-ui,sans-serif;display:flex}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cherry2);outline-offset:2px}
+
+/* sidebar */
+aside{width:240px;flex:none;height:100vh;position:sticky;top:0;border-right:2px solid var(--cherry);background:var(--panel);padding:22px 16px;display:flex;flex-direction:column;gap:8px}
+.brand{font-weight:800;font-size:20px;text-decoration:none;margin-bottom:18px;padding:0 6px;display:flex;align-items:center;gap:8px}
+.brand svg{width:26px;height:26px}
+.nav{display:block;width:100%;text-align:left;background:none;border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:600;text-decoration:none;transition:.2s}
+.nav:hover{border-color:var(--cherry)}
+.nav.on{background:var(--cherry);border-color:var(--cherry)}
+.sub{display:none;flex-direction:column;gap:6px;margin:0 0 4px 18px}
+.sub.open{display:flex}
+.sub .nav{font-weight:400;font-size:15px;padding:6px 14px}
+.spacer{flex:1}
+#contactBtn{text-align:center;background:var(--panel2)}
+
+/* main */
+main{flex:1;min-width:0;padding:40px clamp(18px,4vw,64px) 60px}
+.crumbs{color:var(--muted);font-size:14px;margin-bottom:18px}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--cherry2)}
+h1{font-size:clamp(30px,4vw,48px);font-weight:800;line-height:1.1;margin-bottom:10px}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:30px}
+
+/* home */
+.hero{text-align:center;margin:10px 0 44px}
+.hero svg{width:150px;height:150px;filter:drop-shadow(0 8px 30px #c8102e66)}
+.hero h1{font-size:clamp(36px,6vw,68px);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:24px;text-align:left;text-decoration:none;display:block;transition:.2s;min-height:190px}
+.card:hover{border-color:var(--cherry);transform:translateY(-3px);box-shadow:0 12px 36px #c8102e33}
+.card h2{font-size:24px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px}
+.card .ico{width:64px;height:64px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:30px;margin-bottom:14px;overflow:hidden}
+.card .ico img,.head .ico img{width:100%;height:100%;object-fit:cover}
+.card .tag{display:inline-block;margin-top:10px;font-size:13px;color:var(--cherry2)}
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:40px;color:var(--muted);text-align:center}
+
+/* item page */
+.head{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:26px}
+.head .ico{width:104px;height:104px;border-radius:24px;background:var(--panel2);border:2px solid var(--cherry);display:grid;place-items:center;font-size:52px;overflow:hidden}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;background:var(--cherry);border:0;border-radius:999px;padding:10px 22px;font-weight:600;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--cherry2)}
+.btn.alt{background:none;border:2px solid var(--cherry)}
+.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;margin:8px 0 30px;scroll-snap-type:x mandatory}
+.shots img{height:300px;border-radius:14px;border:2px solid var(--line);cursor:zoom-in;scroll-snap-align:start;background:var(--panel)}
+.shots img:hover{border-color:var(--cherry)}
+.desc{max-width:72ch}.desc p{margin-bottom:14px}
+.meta{color:var(--muted);font-size:14px}
+h3{font-size:22px;margin:6px 0 10px}
+
+/* modal + lightbox */
+.modal{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:9;padding:20px}
+.modal.open{display:grid}
+.box{background:var(--panel);border:2px solid var(--cherry);border-radius:var(--r);padding:28px;max-width:460px;width:100%}
+.box ul{list-style:none;padding:0;margin:14px 0 20px}
+.box li{padding:9px 0;border-bottom:1px solid var(--line)}
+.box li span{color:var(--muted);display:block;font-size:13px}
+.box a{color:var(--cherry2)}
+.modal img{max-width:94vw;max-height:90vh;border-radius:12px;border:2px solid var(--cherry)}
+
+@media(max-width:760px){
+ body{flex-direction:column}
+ aside{width:100%;height:auto;position:static;border-right:0;border-bottom:2px solid var(--cherry);flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}
+ .brand{margin:0 8px 0 0}.nav{width:auto;padding:6px 14px}.spacer{display:none}
+ .sub{flex-direction:row;margin:0;width:100%}
+ .shots img{height:220px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<aside>
+  <a class="brand" href="#"><svg viewBox="0 0 100 100"><use href="#cherry"/></svg>Ch3rry's store</a>
+  <div id="nav" style="display:contents"></div>
+  <div class="spacer"></div>
+  <button class="nav" id="contactBtn">Contact</button>
+</aside>
+
+<main id="view"></main>
+
+<div class="modal" id="contactModal"><div class="box" id="contactBox"></div></div>
+<div class="modal" id="lightbox"><img alt=""></div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="cherry" viewBox="0 0 100 100">
+ <path d="M52 8C50 30 40 52 28 68M52 8C60 28 72 52 74 68" fill="none" stroke="#e8c9cf" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M52 8c14-4 26 2 32 8-14 4-26 0-32-8z" fill="#4c8a4a"/>
+ <circle cx="26" cy="74" r="19" fill="#c8102e"/><circle cx="75" cy="76" r="18" fill="#a00d25"/>
+ <ellipse cx="19" cy="67" rx="5" ry="3.5" fill="#ffffff55" transform="rotate(-35 19 67)"/>
+ <ellipse cx="69" cy="69" rx="4.5" ry="3" fill="#ffffff44" transform="rotate(-35 69 69)"/>
+</symbol></defs></svg>
+
+<script>
+/* =====================================================================
+   EDIT HERE – everything on the site comes from this block.
+   Files: put icons/screenshots/downloads next to index.html (e.g. in
+   folders "img/" and "files/") and write their paths below.
+   ===================================================================== */
+
+const SITE = {
+  name: "Ch3rry's store",
+  tagline: "Minecraft mods, texture packs, apps and websites made by Ch3rry.",
+  contact: [   // label, text shown, optional link
+    { label: "Email",   text: "your@email.com",  href: "mailto:your@email.com" },
+    { label: "Discord", text: "your_username" },
+    { label: "GitHub",  text: "github.com/yourname", href: "https://github.com/yourname" }
+  ]
+};
+
+/* An item looks like this (all fields except id and name are optional):
+{
+  id: "unique-id-no-spaces",
+  name: "My Item",
+  icon: "img/icon.png",              // path to an image, or an emoji like "🍒"
+  short: "One line shown on the card.",
+  version: "1.0.0",
+  description: "<p>Full description. HTML is allowed.</p>",
+  screenshots: ["img/shot1.png", "img/shot2.png"],
+  downloads: [ { label: "Download APK", file: "files/app.apk" } ],
+  links: [ { label: "Open app", href: "apps/my-app/index.html" } ]   // for HTML apps / websites
+} */
+
+const CATS = {
+  minecraft: {
+    title: "Minecraft", icon: "⛏️",
+    text: "Mods and texture packs for Minecraft.",
+    subs: {
+      mods: { title: "Mods", icon: "🧩", text: "Gameplay mods.", items: [
+        { id: "example-mod", name: "Example Mod", icon: "🧩", short: "Replace me with your first mod.",
+          version: "1.0.0 · Minecraft 1.21",
+          description: "<p>Describe what the mod adds, how to install it and which loader it needs (Fabric, Forge...).</p>",
+          screenshots: [], downloads: [ { label: "Download .jar", file: "files/example-mod.jar" } ] }
+      ]},
+      packs: { title: "Texture packs", icon: "🎨", text: "Resource packs.", items: [
+        { id: "example-pack", name: "Example Pack", icon: "🎨", short: "Replace me with your first texture pack.",
+          version: "1.0 · 16x",
+          description: "<p>Describe the style, resolution and supported versions.</p>",
+          screenshots: [], downloads: [ { label: "Download .zip", file: "files/example-pack.zip" } ] }
+      ]}
+    }
+  },
+  apps: {
+    title: "Apps", icon: "📱",
+    text: "Android apps (APK) and apps that run right in the browser (HTML).",
+    items: [
+      { id: "example-app", name: "Example App", icon: "📱", short: "Replace me with your first app.",
+        version: "1.0.0",
+        description: "<p>Describe what the app does and how to install it.</p>",
+        screenshots: [],
+        downloads: [ { label: "Download APK", file: "files/example-app.apk" } ] }
+    ]
+  },
+  websites: {
+    title: "Websites", icon: "🌐",
+    text: "Websites I built.",
+    items: [
+      { id: "example-site", name: "Example Website", icon: "🌐", short: "Replace me with your first website.",
+        description: "<p>Describe the project: what it is for and what it was built with.</p>",
+        screenshots: [], links: [ { label: "Visit website", href: "https://example.com" } ] }
+    ]
+  }
+};
+
+/* ================== site code – no need to edit below ================== */
+const $ = s => document.querySelector(s);
+const view = $("#view"), nav = $("#nav");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const icon = v => !v ? "🍒" : /[./]/.test(v) ? `<img src="${esc(v)}" alt="">` : esc(v);
+
+function route(){
+  const [c, a, b] = location.hash.slice(1).split("/").filter(Boolean);
+  const cat = CATS[c];
+  buildNav(c, cat && cat.subs ? a : null, cat && !cat.subs ? a : null);
+  if (!cat) return home();
+  if (cat.subs) {
+    const sub = cat.subs[a];
+    if (!sub) return listing(cat, cat.title, Object.entries(cat.subs).map(([k,s]) => ({href:`#${c}/${k}`, ico:s.icon, t:s.title, p:s.text, tag:`${s.items.length} item${s.items.length==1?"":"s"}`})), [[cat.title]]);
+    const it = sub.items.find(i => i.id === b);
+    if (it) return item(it, [[cat.title, `#${c}`], [sub.title, `#${c}/${a}`], [it.name]]);
+    return listing(sub, sub.title, sub.items.map(i => card(i, `#${c}/${a}/${i.id}`)), [[cat.title, `#${c}`], [sub.title]]);
+  }
+  const it = cat.items.find(i => i.id === a);
+  if (it) return item(it, [[cat.title, `#${c}`], [it.name]]);
+  listing(cat, cat.title, cat.items.map(i => card(i, `#${c}/${i.id}`)), [[cat.title]]);
+}
+const card = (i, href) => ({href, ico:i.icon, t:i.name, p:i.short, tag:i.version});
+
+function buildNav(c, sub){
+  nav.innerHTML = Object.entries(CATS).map(([k, v]) => {
+    const subs = v.subs ? `<div class="sub ${c===k?"open":""}">${Object.entries(v.subs).map(([sk, s]) =>
+      `<a class="nav ${c===k&&sub===sk?"on":""}" href="#${k}/${sk}">${esc(s.title)}</a>`).join("")}</div>` : "";
+    return `<a class="nav ${c===k&&!sub?"on":""}" href="#${k}">${esc(v.title)}</a>${subs}`;
+  }).join("");
+}
+
+function crumbs(list){
+  return `<div class="crumbs"><a href="#">Home</a>${list.map(([t,h]) => " / " + (h ? `<a href="${h}">${esc(t)}</a>` : esc(t))).join("")}</div>`;
+}
+
+function home(){
+  view.innerHTML = `<div class="hero"><svg viewBox="0 0 100 100"><use href="#cherry"/></svg><h1>${esc(SITE.name)}</h1><p class="lead" style="margin:8px auto 0">${esc(SITE.tagline)}</p></div>
+  <div class="grid">${Object.entries(CATS).map(([k,v]) => `<a class="card" href="#${k}"><div class="ico">${icon(v.icon)}</div><h2>${esc(v.title)}</h2><p>${esc(v.text)}</p></a>`).join("")}</div>`;
+}
+
+function listing(obj, title, cards, bc){
+  view.innerHTML = crumbs(bc) + `<h1>${esc(title)}</h1><p class="lead">${esc(obj.text || "")}</p>` +
+    (cards.length ? `<div class="grid">${cards.map(c => `<a class="card" href="${c.href}"><div class="ico">${icon(c.ico)}</div><h2>${esc(c.t)}</h2><p>${esc(c.p||"")}</p>${c.tag?`<span class="tag">${esc(c.tag)}</span>`:""}</a>`).join("")}</div>`
+    : `<div class="empty">Nothing here yet.</div>`);
+}
+
+function item(it, bc){
+  const btns = [...(it.downloads||[]).map(d => `<a class="btn" href="${esc(d.file)}" download>${esc(d.label)}</a>`),
+                ...(it.links||[]).map(l => `<a class="btn alt" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)].join("");
+  const shots = (it.screenshots||[]).length ? `<h3>Screenshots</h3><div class="shots">${it.screenshots.map(s => `<img src="${esc(s)}" alt="Screenshot of ${esc(it.name)}" loading="lazy">`).join("")}</div>` : "";
+  view.innerHTML = crumbs(bc) + `<div class="head"><div class="ico">${icon(it.icon)}</div><div><h1 style="margin:0">${esc(it.name)}</h1>
+    ${it.version?`<div class="meta">${esc(it.version)}</div>`:""}<div class="btns">${btns}</div></div></div>${shots}
+    <h3>About</h3><div class="desc">${it.description || `<p>${esc(it.short||"")}</p>`}</div>`;
+  window.scrollTo(0,0);
+}
+
+/* contact */
+function openContact(){
+  $("#contactBox").innerHTML = `<h1 style="font-size:30px">Contact</h1><ul>${SITE.contact.map(c =>
+    `<li><span>${esc(c.label)}</span>${c.href?`<a href="${esc(c.href)}">${esc(c.text)}</a>`:esc(c.text)}</li>`).join("")}</ul><button class="btn" id="closeC">Close</button>`;
+  $("#contactModal").classList.add("open"); $("#closeC").focus();
+  $("#closeC").onclick = () => $("#contactModal").classList.remove("open");
+}
+$("#contactBtn").onclick = openContact;
+$("#contactModal").onclick = e => { if (e.target.id === "contactModal") e.currentTarget.classList.remove("open"); };
+
+/* lightbox */
+view.addEventListener("click", e => { if (e.target.matches(".shots img")) { $("#lightbox img").src = e.target.src; $("#lightbox").classList.add("open"); } });
+$("#lightbox").onclick = e => e.currentTarget.classList.remove("open");
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal").forEach(m => m.classList.remove("open")); });
+
+addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>
