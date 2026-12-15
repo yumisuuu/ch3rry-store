@@ -115,11 +115,11 @@ h3{font-size:22px;margin:6px 0 10px}
 
 const SITE = {
   name: "Ch3rry's store",
-  tagline: "Minecraft mods, texture packs, apps and websites made by Ch3rry.",
-  contact: [   // label, text shown, optional link
-    { label: "Email",   text: "your@email.com",  href: "mailto:your@email.com" },
-    { label: "Discord", text: "your_username" },
-    { label: "GitHub",  text: "github.com/yourname", href: "https://github.com/yourname" }
+  tagline: "Android apps, websites, minecraft mods and texture packs made by Ch3rry.",
+  contact: [
+    { label: "Email",   text: "ch3rry.work@gmail.com",  href: "mailto:ch3rry.work@gmail.com" },
+    { label: "Discord", text: "@yumisuuu" },
+    { label: "GitHub",  text: "github.com/yumisuuu", href: "https://github.com/yumisuuu" }
   ]
 };
 
@@ -141,38 +141,39 @@ const CATS = {
     title: "Minecraft", icon: "⛏️",
     text: "Mods and texture packs for Minecraft.",
     subs: {
-      mods: { title: "Mods", icon: "🧩", text: "Gameplay mods.", items: [
-        { id: "example-mod", name: "Example Mod", icon: "🧩", short: "Replace me with your first mod.",
-          version: "1.0.0 · Minecraft 1.21",
-          description: "<p>Describe what the mod adds, how to install it and which loader it needs (Fabric, Forge...).</p>",
-          screenshots: [], downloads: [ { label: "Download .jar", file: "files/example-mod.jar" } ] }
-      ]},
+      mods: { title: "Mods", icon: "🧩", text: "Gameplay mods.", items: [] },
       packs: { title: "Texture packs", icon: "🎨", text: "Resource packs.", items: [
-        { id: "example-pack", name: "Example Pack", icon: "🎨", short: "Replace me with your first texture pack.",
-          version: "1.0 · 16x",
-          description: "<p>Describe the style, resolution and supported versions.</p>",
-          screenshots: [], downloads: [ { label: "Download .zip", file: "files/example-pack.zip" } ] }
+        { id: "discs", name: "Ch3rry's christmas discs", icon: "📀", short: "Replaces your miencraft discs with christmas music",
+          version: "1.21+ · 16x",
+          description: "<p>This texture pack replaces normal minecraft music with chistmas music for example: All i want for christmas is you. It was made originally for 1.21 but it works effortless on any version newer version (might show its incompatible but it is)</p>",
+          screenshots: [], downloads: [ { label: "Download .zip", file: "files/Ch3rrys-christmas-discs.zip" } ] }
       ]}
     }
   },
   apps: {
     title: "Apps", icon: "📱",
-    text: "Android apps (APK) and apps that run right in the browser (HTML).",
+    text: "Android apps (APK).",
     items: [
-      { id: "example-app", name: "Example App", icon: "📱", short: "Replace me with your first app.",
-        version: "1.0.0",
+      { id: "cashsnap", name: "CashSnap", icon: "📱", short: "Easy money counting app.",
+        version: "1.1",
         description: "<p>Describe what the app does and how to install it.</p>",
-        screenshots: [],
-        downloads: [ { label: "Download APK", file: "files/example-app.apk" } ] }
+        screenshots: [
+          "img/cashsnap/1.png",
+          "img/cashsnap/2.png",
+          "img/cashsnap/3.png",
+          "img/cashsnap/4.png",
+          "img/cashsnap/5.png"
+        ],
+        downloads: [ { label: "Not available", file: "files/" } ] }
     ]
   },
   websites: {
     title: "Websites", icon: "🌐",
     text: "Websites I built.",
     items: [
-      { id: "example-site", name: "Example Website", icon: "🌐", short: "Replace me with your first website.",
-        description: "<p>Describe the project: what it is for and what it was built with.</p>",
-        screenshots: [], links: [ { label: "Visit website", href: "https://example.com" } ] }
+      { id: "donutools", name: "Donut tools", icon: "🍩", short: "DonutSMP tools.",
+        description: "<p>This website has many tools, from nether coords calculator to schematics.</p>",
+        screenshots: [], links: [ { label: "Visit website", href: "https://donutools.ch3rry.workers.dev/" } ] }
     ]
   }
 };
